@@ -84,7 +84,8 @@ long readDistanceCm(int trigPin, int echoPin) {
   digitalWrite(trigPin, HIGH);          // 10 microsecond trigger pulse
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
-
+  delayMicroseconds(2);
+  
   long duration = pulseIn(echoPin, HIGH, 30000);   // 30 ms timeout avoids freezing
   if (duration == 0) {
     return 999;                         // no echo received
